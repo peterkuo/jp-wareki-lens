@@ -34,9 +34,16 @@ node tools/stability-smoke.mjs jp-wareki-lens
 ```
 
 ## GitHub、Pages 與清單同步狀態
-- **預計儲存庫**：`https://github.com/peterkuo/jp-wareki-lens`（分支 `main`、Pages 來源 `main /`）
-- **正式網址**：`https://peterkuo.github.io/jp-wareki-lens/`
-- **同步狀態**：待完成本輪驗證、建倉推送與 `publish-app.mjs jp-wareki-lens --publish --queue` 投遞後更新。
+- **儲存庫**：`https://github.com/peterkuo/jp-wareki-lens`（公開、`main` 分支、Pages 來源 `main /`）
+- **正式網址**：`https://peterkuo.github.io/jp-wareki-lens/`（`v001 · Beta` 已上線，Pages `smoke.mjs --url` 通過：`index.html` / `version.js` / `offline.html` 皆 200）
+- **Local 測試清單**：已透過 `node tools/catalog.mjs --add jp-wareki-lens "Japan Wareki & School Ruler"` 登記於本機 `catalog.local`
+- **公開目錄 `webApps` 投遞**：已透過 `publish-app.mjs jp-wareki-lens --publish --queue` 投遞至 `directory_queue`（待 `webApps` PR 窗口以 `directory-queue.mjs flush` 批次收錄，註記 `data-region="JP"` 與 `Beta` 標籤）
+- **已通過自動化驗收（2026-12-26）**：
+  - `node --test tools/verify.mjs`：20/20 PASS（0 skip）
+  - `node tools/state-test.mjs`：220 組年份／早生まれ組合與邊界不變量 PASS
+  - `node ../webapp-kit/tools/stability-lint.mjs jp-wareki-lens --strict`：0 error / 0 warn
+  - `node ../webapp-kit/tools/stability-smoke.mjs jp-wareki-lens`：5/5 gates PASS
+  - 桌機 `1280×800` 與手機 `390×844` 無頭 Edge CDP 巡檢：全控件 Hit-Test、無裁切、手機按鈕 ≥ `44×44px`、`file://offline.html` 與語系切換 PASS
 
 ## 實機待測項目與下一步
 - 實機確認 iPhone Safari 主畫面加入名稱與手勢滑尺順暢度。
