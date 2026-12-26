@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en" data-region="JP">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f4f1ea">
+  <meta name="description" content="Japan Wareki, School &amp; Yakudoshi Ruler — offline tactile ruler aligning Showa/Heisei/Reiwa years, Western year, age, zodiac, Yakudoshi unlucky years, and Japanese April-cohort graduation years.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Japan Wareki, School &amp; Yakudoshi Ruler">
+  <meta property="og:description" content="Tactile ruler aligning Japanese eras (Showa, Heisei, Reiwa), age, zodiac, Yakudoshi, and April-cohort school graduation years offline.">
+  <title>Japan Wareki, School &amp; Yakudoshi Ruler</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./calendar.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main data-region="JP">
+    <header class="top-bar">
+      <div class="title-block">
+        <h1 id="appTitle" data-text="title">Japan Wareki, School &amp; Yakudoshi Ruler</h1>
+        <small class="version-line" dir="ltr"><span id="version"></span><span class="beta-tag"> · Beta</span><span class="author-by"> by TaiOne</span><span class="region-pill" data-text="regionBadge">Japan Standard (JP)</span></small>
+      </div>
+      <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+    </header>
+
+    <section class="lens-card" aria-live="polite">
+      <div class="lens-main">
+        <div class="lens-era">
+          <div id="warekiValue" class="wareki-value">Heisei 2</div>
+          <div class="western-row">
+            <span id="westernValue" class="western-value">1990</span>
+            <span id="transitionNote" class="transition-note"></span>
+          </div>
+        </div>
+        <div class="lens-stats">
+          <div class="stat-item">
+            <span id="ageValue" class="stat-value">Age 36</span>
+            <span id="ageSub" class="stat-sub">Kazoedoshi 37</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label" data-text="zodiacLabel">Zodiac</span>
+            <span id="zodiacValue" class="stat-value-sm">Horse (午)</span>
+          </div>
+        </div>
+      </div>
+      <div class="lens-status" id="yakudoshiNow"></div>
+    </section>
+
+    <section class="ruler-panel" aria-label="Birth year ruler">
+      <div
+        id="rulerViewport"
+        class="ruler-viewport"
+        role="slider"
+        tabindex="0"
+        aria-valuemin="1926"
+        aria-valuemax="2035"
+        aria-valuenow="1990"
+        aria-valuetext="1990"
+      >
+        <div id="rulerTrack" class="ruler-track"></div>
+        <div class="ruler-needle" aria-hidden="true"></div>
+      </div>
+
+      <div class="ruler-controls">
+        <div class="stepper-group">
+          <button id="stepPrev" type="button" data-text="stepPrev">−1 yr</button>
+          <select id="yearSelect" aria-label="Select birth year"></select>
+          <button id="stepNext" type="button" data-text="stepNext">+1 yr</button>
+        </div>
+        <div class="era-jumps">
+          <button id="jumpShowa" type="button" data-text="eraShowa">Showa</button>
+          <button id="jumpHeisei" type="button" data-text="eraHeisei">Heisei</button>
+          <button id="jumpReiwa" type="button" data-text="eraReiwa">Reiwa</button>
+          <button id="jumpToday" type="button" data-text="jumpToday">This Yr</button>
+        </div>
+      </div>
+
+      <div class="cohort-bar">
+        <div class="cohort-toggle" role="group" aria-labelledby="cohortHeading">
+          <span id="cohortHeading" class="sr-only" data-text="cohortLabel">Birthday cohort</span>
+          <button id="cohortStandard" type="button" aria-pressed="true" data-text="cohortStandard">Apr 2 – Dec 31</button>
+          <button id="cohortEarly" type="button" aria-pressed="false" data-text="cohortEarly">Jan 1 – Apr 1 (Early)</button>
+        </div>
+        <span id="cohortSummary" class="cohort-summary"></span>
+      </div>
+
+      <div class="action-bar">
+        <button id="copySchool" class="btn-primary" type="button" data-text="copySchool">Copy School Years</button>
+        <button id="shareLink" class="btn-secondary" type="button" data-text="shareLink">Share Link</button>
+      </div>
+    </section>
+
+    <div class="cards-grid">
+      <section class="ref-card" aria-labelledby="schoolHeading">
+        <div class="card-head">
+          <h2 id="schoolHeading" data-text="schoolTitle">School Entry &amp; Graduation</h2>
+        </div>
+        <table class="school-table">
+          <thead>
+            <tr>
+              <th scope="col"></th>
+              <th scope="col" data-text="enterCol">Enter (Apr)</th>
+              <th scope="col" data-text="gradCol">Grad (Mar)</th>
+            </tr>
+          </thead>
+          <tbody id="schoolTableBody"></tbody>
+        </table>
+      </section>
+
+      <section class="ref-card" aria-labelledby="yakudoshiHeading">
+        <div class="card-head">
+          <h2 id="yakudoshiHeading" data-text="yakudoshiTitle">Yakudoshi Years</h2>
+          <span id="yakudoshiBasisNote" class="card-note"></span>
+        </div>
+        <div class="yaku-groups">
+          <div class="yaku-group">
+            <h3 data-text="maleTitle">Men</h3>
+            <ul id="yakudoshiMaleList" class="yaku-list"></ul>
+          </div>
+          <div class="yaku-group">
+            <h3 data-text="femaleTitle">Women</h3>
+            <ul id="yakudoshiFemaleList" class="yaku-list"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <p class="disclaimer-box" data-text="disclaimer"></p>
+
+    <div id="errorFallback" class="error-fallback" hidden>
+      <span data-text="errorNotice">Something went wrong.</span>
+      <button id="errorResetBtn" type="button" data-text="errorReset">Reset &amp; reload</button>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog">
+      <h2 id="guide" data-text="help">Help &amp; Basis</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <section class="dialog-settings">
+      <h3 data-text="settingsTitle">Settings</h3>
+      <div class="setting-row">
+        <label for="language" data-text="language">Language</label>
+        <select id="language" aria-label="Language"></select>
+      </div>
+      <p class="region-note" data-text="regionNote"></p>
+    </section>
+
+    <section class="dialog-guide">
+      <p data-rich="guideIntro"></p>
+      <p data-rich="guideCohort"></p>
+      <p data-rich="guideYakudoshi"></p>
+      <p data-rich="guidePrivacy"></p>
+      <h3 data-text="guideDisclaimerTitle">Reference Basis &amp; Disclaimer</h3>
+      <p data-rich="guideDisclaimer"></p>
+    </section>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="jp-wareki-lens.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=jp-wareki-lens&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+</body>
+</html>
