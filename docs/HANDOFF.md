@@ -45,6 +45,9 @@ node tools/stability-smoke.mjs jp-wareki-lens
   - `node ../webapp-kit/tools/stability-smoke.mjs jp-wareki-lens`：5/5 gates PASS
   - 桌機 `1280×800` 與手機 `390×844` 無頭 Edge CDP 巡檢：全控件 Hit-Test、無裁切、手機按鈕 ≥ `44×44px`、`file://offline.html` 與語系切換 PASS
 
+## 已通過自動化驗收（Wave 2 `v002`）
+- 修復尺規 `1989`/`2019` 與相鄰整十年 `1990`/`2020` 字標重疊（改於緊鄰整十年之改元刻度保留 `H1`/`R1` 標記於下層，略去重疊年份數字，保留 `1926` + `S1`）、補全域 `[hidden] { display: none !important; }`（R105）、`?` 說明彈窗頁腳補 `#moreApps` 回主頁連結（R110，同步更新 `locales.js`、`tools/verify.mjs`、`tools/history.mjs` 白名單）。
+
 ## 實機待測項目與下一步
 - 實機確認 iPhone Safari 主畫面加入名稱與手勢滑尺順暢度。
 - 若後續要拿掉 `Beta` 標記轉正，須先依 `webapp-kit/docs/PERSONA-QA.md` 執行 5 角色黑盒假人驗貨並視需要決定是否擴增全 18 語系或維持 `(A)` 類雙語。

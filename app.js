@@ -154,7 +154,8 @@ function buildRulerTicks() {
     mark.className = 'tick-mark';
     tick.append(mark);
 
-    if (isMajor || isEra) {
+    const hasAdjacentMajor = isEra && !isMajor && ((y + 1) % 10 === 0 || (y - 1) % 10 === 0);
+    if (isMajor || (isEra && !hasAdjacentMajor)) {
       const lbl = document.createElement('span');
       lbl.className = 'tick-label';
       lbl.textContent = String(y);
