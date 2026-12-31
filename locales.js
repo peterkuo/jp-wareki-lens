@@ -91,7 +91,8 @@ const messages = {
     "updated": "次回起動時に新しいバージョンが適用されます。",
     "updateFailed": "更新できませんでした。接続を確認して再試行してください。",
     "errorNotice": "表示エラーが発生しました。",
-    "errorReset": "設定を初期化して再読み込み"
+    "errorReset": "設定を初期化して再読み込み",
+    "shareApp": "このアプリを共有"
   },
   "en": {
     "name": "English",
@@ -183,7 +184,8 @@ const messages = {
     "updated": "Update saved. It will apply next time you open the app.",
     "updateFailed": "Update failed. Try again when online.",
     "errorNotice": "Something went wrong.",
-    "errorReset": "Reset & reload"
+    "errorReset": "Reset & reload",
+    "shareApp": "Share this app"
   }
 };
 
